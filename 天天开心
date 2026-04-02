@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>温馨提示</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f9f3f5;
+            padding: 20px;
+        }
+
+        /* 提示卡片样式 */
+        .tip-card {
+            background: lightpink;
+            padding: 30px 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .tip-text {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        /* 按钮样式 */
+        .ok-btn {
+            margin-top: 25px;
+            padding: 12px 35px;
+            font-size: 18px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+document.getElementById('finalText').innerText = "许长宁要天天开心";
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .ok-btn:hover {
+            transform: 1.08;
+            background: #ff4a8a;
+        }
+
+        /* 最终大字全屏醒目 */
+        .final-text {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #fff0f6;
+            font-size: 80px;
+            font-weight: bold;
+            color: #ff2e63;
+            text-shadow: 0 0 15px #ffb3c6, 0 0 30px #ff99b8;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="tip-card">
+        <div class="tip-text" id="tipText"></div>
+    </div>
+    <button class="ok-btn" id="okBtn" onclick="nextTip()">好的</button>
+    <div class="final-text" id="finalText">许长宁要天天开心</div>
+
+    <script>
+        // 所有温馨提示文案
+        const tips = [
+            "别太累着自己记得按时吃饭",
+            "晚上早点睡别总熬夜啦",
+            "今天有没有好好照顾自己呀",
+            "不开心就跟我说我一直都在",
+            "天冷了多穿点别着凉",
+            "忙归忙也要记得多喝水",
+            "不管多忙都要好好吃饭",
+            "累了就歇会儿不用硬撑",
+            "有什么烦心事都可以跟我讲",
+            "你不用那么懂事也可以偶尔偷懒",
+            "我不在你身边你更要照顾好自己",
+            "看到你开心我就放心了",
+            "别给自己太大压力慢慢来就好",
+            "记得多休息别让自己太辛苦",
+            "不管发生什么我都会陪着你",
+            "风大出门记得把自己裹严实点",
+            "工作再忙也要抽空伸伸腰别一直坐着",
+            "胃不舒服就别吃凉的辣的听话",
+            "下雨记得带伞别淋感冒了",
+            "心情不好就告诉我我陪你聊会儿",
+            "别总熬夜刷手机对眼睛不好",
+            "记得按时吃饭不然我会担心的",
+            "压力大就歇一歇不用事事都完美",
+            "你已经很棒了不用那么逼自己",
+            "出门注意安全到家跟我说一声",
+            "多喝温水少喝冰饮对身体好",
+            "受委屈了别憋着我在呢",
+            "晚上别想太多好好睡一觉",
+            "天热注意防暑别中暑啦",
+            "再忙也要记得吃早餐",
+            "你要好好照顾自己不然我会心疼",
+            "有我在不用什么都自己扛",
+            "少生气多笑笑对皮肤好",
+            "不管多晚我都愿意听你碎碎念",
+            "别太懂事偶尔也可以撒撒娇",
+            "今天有没有遇到什么开心的事",
+            "记得给自己留点放松的时间",
+            "你值得被好好对待包括你自己",
+            "不舒服一定要说别硬撑着",
+            "早点休息梦里也要开开心心的"
+        ];
+
+        // 随机背景色
+        const bgColors = [
+            'lightpink', 'skyblue', 'lightgreen', 'lavender',
+            'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine',
+            'mistyrose', 'honeydew', 'lavenderblush', 'oldlace'
+        ];
+
+        let currentIndex = 0;
+        let isTyping = false;
+        const tipText = document.getElementById('tipText');
+        const okBtn = document.getElementById('okBtn');
+        const finalText = document.getElementById('finalText');
+        const tipCard = document.querySelector('.tip-card');
+
+        // 逐字显示
+        function typeText(text) {
+            isTyping = true;
+            tipText.textContent = '';
+            tipCard.style.background = bgColors[Math.floor(Math.random() * bgColors.length)];
+            
+            let i = 0;
+            const timer = setInterval(() => {
+                tipText.textContent += text[i];
+                i++;
+                if (i >= text.length) {
+                    clearInterval(timer);
+                    isTyping = false;
+                }
+            }, 50);
+        }
+
+        // 下一条 / 结束全屏祝福
+        function nextTip() {
+            if (isTyping) return;
+
+            if (currentIndex < tips.length) {
+                typeText(tips[currentIndex]);
+                currentIndex++;
+            } else {
+                tipCard.style.display = 'none';
+                okBtn.style.display = 'none';
+                finalText.style.display = 'flex';
+            }
+        }
+
+        window.onload = function () {
+            nextTip();
+        };
+    </script>
+</body>
+</html>
